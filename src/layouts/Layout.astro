@@ -1,118 +1,66 @@
 ---
-import Header from "../components/Header.astro";
+import "../styles/classical.css";
 
 interface Props {
 	title: string;
 }
 
 const { title } = Astro.props;
+const description =
+	"Setú Details: tazas, termos, llaveros, camisetas y rompecabezas personalizados para bautizos, comuniones, bodas y regalos con fe. Desde Quito para todo Ecuador.";
 ---
 
 <!doctype html>
 <html lang="es">
 	<head>
 		<meta charset="UTF-8" />
-		<meta
-			name="description"
-			content="Se Tú - Descubre tu verdadera identidad en Cristo. Podcast cristiano con enseñanzas bíblicas profundas sobre las promesas de Dios, fe, y propósito divino. Un espacio para aprender sin máscaras, con transparencia y verdad."
-		/>
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
 		<meta
 			name="keywords"
-			content="Se Tú, podcast cristiano, temas bíblicos, promesas de Dios, fe, cristianismo, enseñanza bíblica, espiritualidad"
+			content="Setú Details, detalles personalizados, tazas personalizadas, termos, llaveros, camisetas, recuerdos de bautizo, primera comunión, Quito, Ecuador"
 		/>
-		<meta name="author" content="Se Tú" />
+		<meta name="author" content="Setú Details" />
 		<meta name="robots" content="index, follow" />
 		<link rel="canonical" href="https://setuofficial.com/" />
 
-		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://setuofficial.com/" />
-		<meta property="og:title" content="Se Tú - Tu esencia. Tu propósito." />
-		<meta
-			property="og:description"
-			content="Descubre tu verdadera identidad en Cristo. Podcast cristiano con enseñanzas bíblicas profundas sobre las promesas de Dios, fe, y propósito divino. Un espacio para ser real, ser transformado y dejar que Dios sea Dios."
-		/>
-		<meta
-			property="og:image"
-			content="https://setuofficial.com/logo.jpeg"
-		/>
-		<meta property="og:locale" content="es_ES" />
-		<meta property="og:site_name" content="Se Tú" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content="https://setuofficial.com/logo-setu.jpg" />
+		<meta property="og:locale" content="es_EC" />
+		<meta property="og:site_name" content="Setú Details" />
 
-		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:url" content="https://setuofficial.com/" />
-		<meta
-			name="twitter:title"
-			content="Se Tú - Tu esencia. Tu propósito."
-		/>
-		<meta
-			name="twitter:description"
-			content="Descubre tu verdadera identidad en Cristo. Podcast cristiano con enseñanzas bíblicas profundas sobre las promesas de Dios, fe, y propósito divino."
-		/>
-		<meta
-			name="twitter:image"
-			content="https://setuofficial.com/logo.jpeg"
-		/>
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content="https://setuofficial.com/logo-setu.jpg" />
 
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/jpeg" href="/logo-setu.jpg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap"
+			rel="stylesheet"
+		/>
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 
-		<!-- Schema.org structured data -->
-		<script type="application/ld+json">
-			{
-				"@context": "https://schema.org",
-				"@type": "Organization",
-				"name": "Se Tú",
-				"description": "Se Tú es un ministerio cristiano dedicado a ayudarte a descubrir tu verdadera identidad en Cristo. A través de podcasts con enseñanzas bíblicas profundas y reflexiones inspiradoras, te guiamos en un viaje de autodescubrimiento espiritual basado en las promesas de Dios. Un espacio para ser real, ser transformado y dejar que Dios sea Dios, sin máscaras ni apariencias.",
-				"url": "https://setuofficial.com/",
-				"logo": "https://setuofficial.com/logo.jpeg",
-				"sameAs": []
-			}
-		</script>
-		<script type="application/ld+json">
-			{
-				"@context": "https://schema.org",
-				"@type": "WebSite",
-				"name": "Se Tú",
-				"url": "https://setuofficial.com/",
-				"description": "Descubre tu verdadera identidad en Cristo. Podcast cristiano con enseñanzas bíblicas profundas sobre las promesas de Dios, fe, y propósito divino. Un espacio para aprender más sobre tu identidad en Cristo sin máscaras, con transparencia y verdad.",
-				"inLanguage": "es"
-			}
-		</script>
+		<script type="application/ld+json" set:html={JSON.stringify({
+			"@context": "https://schema.org",
+			"@type": "LocalBusiness",
+			name: "Setú Details",
+			description,
+			url: "https://setuofficial.com/",
+			logo: "https://setuofficial.com/logo-setu.jpg",
+			image: "https://setuofficial.com/logo-setu.jpg",
+			telephone: "+593985324158",
+			address: { "@type": "PostalAddress", addressLocality: "Quito", addressCountry: "EC" },
+			areaServed: "EC",
+		})} />
 	</head>
 	<body>
-		<Header />
 		<slot />
 	</body>
 </html>
-<style is:global>
-	:root {
-		--accent: 136, 58, 234;
-		--accent-light: 224, 204, 250;
-		--accent-dark: 49, 10, 101;
-		--accent-gradient: linear-gradient(
-			45deg,
-			rgb(var(--accent)),
-			rgb(var(--accent-light)) 30%,
-			white 60%
-		);
-	}
-	html {
-		font-family: system-ui, sans-serif;
-		background: #000000;
-	}
-	body {
-		margin: 0;
-		background-color: #000000;
-		color: #ffffff;
-		min-height: 100vh;
-		overflow-y: auto;
-		overflow-x: hidden;
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-</style>
