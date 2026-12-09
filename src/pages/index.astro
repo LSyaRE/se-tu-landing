@@ -46,24 +46,23 @@ const colores = [
 	{ nombre: "Rosa", hex: "#f6d6e1" },
 	{ nombre: "Negro", hex: "#2d2b2b" },
 ];
-const heroFotos = [
-	{ src: "/fotos/tazas-personalizadas.jpg", alt: "Torre de tazas personalizadas para segundo de básica", pos: "50% 45%" },
-	{ src: "/fotos/tazas-corazon.jpg", alt: "Tazas con asa de corazón en varios colores y diseños", pos: "50% 50%" },
-	{ src: "/fotos/rompecabezas-pareja.jpg", alt: "Rompecabezas con ilustración de una pareja", pos: "50% 72%" },
-];
 const pasos = [
 	{ n: "01", t: "Escríbenos", d: "Cuéntanos qué producto, para qué ocasión y cuántas piezas necesitas." },
 	{ n: "02", t: "Diseñamos", d: "Preparamos el diseño con tu nombre, fecha, foto o versículo." },
 	{ n: "03", t: "Apruebas", d: "Revisas el diseño por WhatsApp y confirmas con el anticipo." },
 	{ n: "04", t: "Recibes", d: "Retiras en Quito o te lo enviamos a cualquier ciudad del país." },
 ];
+// recorte cuadrado: pos ajusta qué parte de cada foto se ve
 const galeria = [
-	heroFotos[1],
-	{ src: "/fotos/rompecabezas-foto.jpg", alt: "Rompecabezas con foto y llavero de corazón Setú", pos: "50% 75%" },
-	heroFotos[0],
-	{ src: "/fotos/llaveros.jpg", alt: "Llaveros corporativos en forma de pieza de rompecabezas", pos: "50% 50%" },
-	heroFotos[2],
-	{ src: "/fotos/taza-colores.jpg", alt: "Taza «Hora del café» con asa rosada", pos: "50% 60%" },
+	{ src: "/fotos/caja-lazos.jpg", alt: "Cajas de regalo con lazos rosados y tazas con inicial y nombre", pos: "50% 50%" },
+	{ src: "/fotos/tazas-personalizadas.jpg", alt: "Torre de tazas personalizadas para segundo de básica", pos: "50% 50%" },
+	{ src: "/fotos/rompecabezas-foto.jpg", alt: "Rompecabezas con foto y llavero de corazón Setú", pos: "50% 100%" },
+	{ src: "/fotos/llaveros.jpg", alt: "Llaveros en forma de pieza de rompecabezas", pos: "50% 50%" },
+	{ src: "/fotos/caja-frases.jpg", alt: "Dos cajas de regalo con tazas de frases de amor", pos: "52% 50%" },
+	{ src: "/fotos/tazas-corazon.jpg", alt: "Tazas con asa de corazón en varios colores y diseños", pos: "50% 50%" },
+	{ src: "/fotos/rompecabezas-pareja.jpg", alt: "Rompecabezas con ilustración de una pareja", pos: "50% 100%" },
+	{ src: "/fotos/taza-colores.jpg", alt: "Taza «Hora del café» con asa rosada", pos: "50% 90%" },
+	{ src: "/fotos/caja-colores.jpg", alt: "Cuatro cajas de regalo de colores con tazas personalizadas", pos: "50% 50%" },
 ];
 const envios = [
 	{ k: "Quito", t: "Retiro o entrega a domicilio", d: "Coordinamos el punto de entrega o te lo llevamos a casa. Costo según el sector." },
@@ -297,7 +296,7 @@ const faqs = [
 				</div>
 				<div class="grid" style="--min:300px;gap:18px">
 					{galeria.map((g) => (
-						<img class="plate photo" src={g.src} alt={g.alt} width="1200" height="1600" loading="lazy" decoding="async" style={`aspect-ratio:4/5;object-position:${g.pos}`} />
+						<img class="plate photo" src={g.src} alt={g.alt} width="1200" height="1600" loading="lazy" decoding="async" style={`aspect-ratio:1;object-position:${g.pos}`} />
 					))}
 				</div>
 			</div>
